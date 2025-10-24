@@ -1,0 +1,90 @@
+# 10 Linux Distribution-Specific Commands (for OS Lab)
+این فایل شامل ده دستور خاص برای توزیع‌های مختلف لینوکس است، همراه با توضیح هرکدام.
+
+---
+
+## 🐧 Ubuntu / Debian
+
+### 1️⃣ update-alternatives
+```bash
+sudo update-alternatives --config java
+```
+این دستور برای مدیریت نسخه‌های مختلف یک نرم‌افزار استفاده می‌شود. مثلاً وقتی چند نسخه از Java یا Python نصب داری، با این ابزار تعیین می‌کنی کدام به‌صورت پیش‌فرض استفاده شود. در توزیع‌های Debian/Ubuntu وجود دارد.
+
+### 2️⃣ apt-file
+```bash
+sudo apt install apt-file
+apt-file search bin/ls
+```
+ابزار `apt-file` به شما اجازه می‌دهد بفهمید کدام بسته شامل یک فایل خاص است، حتی اگر بسته هنوز نصب نشده باشد. برای توسعه‌دهندگان بسیار مفید است.
+
+---
+
+## 🐍 Fedora / Red Hat / CentOS
+
+### 3️⃣ dnf history undo
+```bash
+sudo dnf history
+sudo dnf history undo 5
+```
+در Fedora یا RHEL این دستور برای بازگردانی تغییرات یک عملیات نصب/حذف پکیج است. مثلاً اگر پکیج مهمی را اشتباهی حذف کردی، با `undo` می‌توانی سیستم را به وضعیت قبل برگردانی.
+
+### 4️⃣ alternatives --display
+```bash
+sudo alternatives --display java
+```
+ابزار مشابهی با `update-alternatives` در Fedora وجود دارد و مسیر اجرای نسخه‌های مختلف برنامه‌ها را نمایش می‌دهد.
+
+---
+
+## 🧠 Arch Linux
+
+### 5️⃣ pacman -Qi
+```bash
+pacman -Qi nano
+```
+در Arch، این دستور اطلاعات دقیق یک بسته نصب‌شده (نسخه، حجم، وابستگی‌ها و ...) را نمایش می‌دهد. مناسب تحلیل سیستم در آزمایشگاه سیستم‌عامل است.
+
+### 6️⃣ reflector
+```bash
+sudo reflector --country Iran --latest 5 --sort rate --save /etc/pacman.d/mirrorlist
+```
+`reflector` در Arch برای بروزرسانی سریع‌ترین mirrorها استفاده می‌شود تا سرعت دانلود پکیج‌ها افزایش یابد.
+
+---
+
+## 🐋 OpenSUSE
+
+### 7️⃣ zypper ps
+```bash
+sudo zypper ps
+```
+این دستور لیست پردازش‌هایی که هنوز از فایل‌های حذف‌شده استفاده می‌کنند را نمایش می‌دهد. پس از به‌روزرسانی سیستم، مفید است.
+
+### 8️⃣ snapper list
+```bash
+sudo snapper list
+```
+`snapper` ابزاری برای مدیریت snapshotهای فایل‌سیستم Btrfs است. می‌توانید وضعیت سیستم را قبل از آپدیت‌ها ببینید و بازگردانید.
+
+---
+
+## 🧩 Kali Linux
+
+### 9️⃣ searchsploit
+```bash
+searchsploit vsftpd 2.3.4
+```
+این ابزار برای جستجوی اکسپلویت‌های شناخته‌شده در پایگاه داده ExploitDB استفاده می‌شود. در آزمایشگاه امنیت یا سیستم‌عامل کاربردی است.
+
+### 🔟 msfconsole
+```bash
+msfconsole -q
+```
+این دستور رابط متنی فریم‌ورک Metasploit را باز می‌کند و برای تحلیل آسیب‌پذیری‌ها در Kali Linux به‌کار می‌رود.
+
+---
+
+🧾 **تهیه‌کننده:** دانشجو  
+📅 **تاریخ:** ۱۴۰۴/۰۸/۰۲  
+💻 **درس:** آزمایشگاه سیستم‌عامل
